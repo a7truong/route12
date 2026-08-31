@@ -11,7 +11,9 @@ interface VendingShowGridProps {
 export default function VendingShowGrid({ shows }: VendingShowGridProps) {
   const getGoogleMapLink = (show: VendingScheduleEntry) => {
     const googleMapPrefix = "https://www.google.com/maps/search";
-    return encodeURI(`${googleMapPrefix}/${show.venueName} ${show.addressLine1} ${show.addressLine2}`);
+    const venueName = show.excludeVenueNameFromGoogleMapLink ? "" : show.venueName;
+    const url = `${googleMapPrefix}/${venueName} ${show.addressLine1} ${show.addressLine2}`;
+    return encodeURI(url);
   };
 
   const today = dayjs();

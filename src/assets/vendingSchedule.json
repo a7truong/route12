@@ -1,11 +1,31 @@
 [
   {
+    "name": "Nostalgia Fest",
+    "date": "2026-10-10",
+    "showTime": "11am - 8pm",
+    "venueName": "Square One Event Hall",
+    "excludeVenueNameFromGoogleMapLink": true,
+    "addressLine1": "199 Rathburn Rd West",
+    "addressLine2": "Mississauga, ON L5B 4C1",
+    "link": "https://www.instagram.com/reel/DcCD8lHsrow/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==&igsi=MzRlODBiNWFlZA=="
+  },
+  {
     "name": "Card Yard",
     "date": "2026-09-12",
     "showTime": "9:30am - 9pm",
     "venueName": "Erin Mills Town Centre",
     "addressLine1": "5100 Erin Mills Pkwy",
     "addressLine2": "Mississauga, ON L5M 4Z5"
+  },
+  {
+    "name": "CardFesta",
+    "date": "2026-09-05",
+    "showTime": "11am - 6pm",
+    "venueName": "Brampton Soccer Centre",
+    "addressLine1": "1495 Sandalwood Pkwy E",
+    "addressLine2": "Brampton, ON L6R 0K2",
+    "additionalDetail": "Back to School Show - Sept 5 & 6",
+    "link": "https://www.instagram.com/p/DcRhG_np3y_/?utm_source=ig_web_copy_link&igsi=MzRlODBiNWFlZA=="
   },
   {
     "name": "Collectors Clash",
