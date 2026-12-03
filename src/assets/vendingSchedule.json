@@ -1,5 +1,13 @@
 [
   {
+    "name": "Card Yard",
+    "date": ["2027-02-27", "2027-02-28"],
+    "showTime": ["9:30am - 9pm", "11am - 7pm"],
+    "venueName": "Erin Mills Town Centre",
+    "addressLine1": "5100 Erin Mills Pkwy",
+    "addressLine2": "Mississauga, ON L5M 4Z5"
+  },
+  {
     "name": "Nostalgia Fest",
     "date": "2026-10-10",
     "showTime": "11am - 8pm",

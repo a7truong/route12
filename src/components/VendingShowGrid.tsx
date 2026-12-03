@@ -1,8 +1,11 @@
 import { ActionIcon, Button, Badge, Card, Flex, Group, Menu, SimpleGrid, Text } from "@mantine/core";
 import { ClockIcon, DotsThreeIcon, LinkSimpleIcon, MapPinIcon } from "@phosphor-icons/react";
 import dayjs from "dayjs";
+import isBetween from "dayjs/plugin/isBetween";
 import type { VendingScheduleEntry } from "../models/VendingScheduleEntry.ts";
 import "./VendingShowGrid.scss";
+
+dayjs.extend(isBetween);
 
 interface VendingShowGridProps {
   shows: VendingScheduleEntry[];
@@ -20,13 +23,18 @@ export default function VendingShowGrid({ shows }: VendingShowGridProps) {
   return (
     <SimpleGrid cols={{ base: 1, md: 3 }} spacing="lg" mt={50}>
       {shows.map((v) => {
-        const showDate = dayjs(v.date);
-        const isToday = today.isSame(showDate, "day");
+        const isMultiDayShow = Array.isArray(v.date);
+
+        const showStartDate = isMultiDayShow ? v.date[0] : (v.date as string);
+        const showEndDate = isMultiDayShow ? v.date[v.date.length - 1] : (v.date as string);
+        const showDateStart = dayjs(showStartDate);
+        const showDateEnd = dayjs(showEndDate);
+        const isCurrentShow = today.isBetween(showStartDate, showEndDate, "day", "[]");
         let dayDiff;
-        if (isToday) {
+        if (isCurrentShow) {
           dayDiff = 0;
         } else {
-          dayDiff = showDate.diff(dayjs(), "day");
+          dayDiff = showDateStart.diff(dayjs(), "day");
           if (dayDiff >= 0) {
             dayDiff++; // if the show is in the future, add 1 day (if past show .diff call results in neg #, do not add 1)
           }
@@ -34,7 +42,7 @@ export default function VendingShowGrid({ shows }: VendingShowGridProps) {
 
         let dayDiffLabel = `${dayDiff} days left`;
         if (dayDiff === 0) {
-          dayDiffLabel = "Today";
+          dayDiffLabel = "Now";
         }
         if (dayDiff === 1) {
           dayDiffLabel = "Tomorrow";
@@ -42,10 +50,18 @@ export default function VendingShowGrid({ shows }: VendingShowGridProps) {
 
         const isCurrentOrFutureShow = dayDiff >= 0;
 
+        const showDateText = isMultiDayShow
+          ? `${showDateStart.format("MMM D YYYY")} - ${showDateEnd.format("MMM D YYYY")}`
+          : `${showDateStart.format("MMM D YYYY")}`;
+
+        const showTimeDisplay = Array.isArray(v.showTime)
+          ? (v.showTime as string[]).join(", ")
+          : (v.showTime as string);
+
         return (
-          <Card radius="md" key={v.date} className="vending-schedule-card">
+          <Card radius="md" key={showStartDate} className="vending-schedule-card">
             <Group justify={isCurrentOrFutureShow ? "space-between" : "center"}>
-              <Badge className="badge">{showDate.format("MMM D YYYY")}</Badge>
+              <Badge className="badge">{showDateText}</Badge>
               {isCurrentOrFutureShow && <Badge className="badge">{dayDiffLabel}</Badge>}
             </Group>
             <Card.Section className="body">
@@ -54,7 +70,7 @@ export default function VendingShowGrid({ shows }: VendingShowGridProps) {
               </Text>
               <Text fz="md" mt={5} className="text-with-icon">
                 <ClockIcon className="icon" />
-                {v.showTime}
+                {showTimeDisplay}
               </Text>
               <Text fz="md" mt={20}>
                 <Button variant="subtle" onClick={() => window.open(getGoogleMapLink(v), "_blank")}>

@@ -28,12 +28,23 @@ const faqs: FaqEntry[] = [
       if (nextShow === null) {
         return "<p>We're currently taking a break and do not have a next show scheduled. Check back later for any updates! If you'd like to sell us cards or have a chat, don't hesitate to connect with us on Instagram or email us!</p>";
       }
+
+      const isMultiDayShow = Array.isArray(nextShow.date);
+      let dateDisplayText;
+      if (isMultiDayShow) {
+        const formatter = new Intl.ListFormat("en", {
+          style: "long",
+          type: "conjunction",
+        });
+        dateDisplayText = formatter.format((nextShow.date as string[]).map((d) => dayjs(d).format("MMM D YYYY")));
+      } else {
+        dateDisplayText = dayjs(nextShow.date as string).format("MMM D YYYY");
+      }
+
       return `<p>
-        We're excited to meet you and chat! Our next show is at <b>${nextShow.name}</b> on <b>${dayjs(nextShow.date).format("MMM D YYYY")}</b>. For other future shows, check out or schedule <a href="#vending-schedule">here</a>.
+        We're excited to meet you and chat! Our next show is at <b>${nextShow.name}</b> on <b>${dateDisplayText}</b>. For other future shows, check out or schedule <a href="#vending-schedule">here</a>.
         <br /> <br />
         ${nextShow.name}
-        <br />
-        ${dayjs(nextShow.date).format("MMM D YYYY")} (${nextShow.showTime})
         <br />
         ${nextShow.addressLine1}
         <br />
