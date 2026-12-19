@@ -2,7 +2,7 @@ import snorlax from "../assets/snorlax.gif";
 import snorlaxSleeping from "../assets/snorlax_sleeping.gif";
 import { Container, Grid, Group, Tabs, Title } from "@mantine/core";
 import VendingScheduleGrid from "../components/VendingShowGrid";
-import VendingScheduleService from "../models/VendingScheduleService.ts";
+import VendingScheduleService from "../services/VendingScheduleService.ts";
 import "./VendingSchedule.scss";
 
 export default function VendingSchedule() {

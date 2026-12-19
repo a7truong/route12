@@ -1,8 +1,8 @@
 import dayjs from "dayjs";
 import { Accordion, Container, Title, Typography } from "@mantine/core";
-import VendingScheduleService from "../models/VendingScheduleService.ts";
+import VendingScheduleService from "../services/VendingScheduleService.ts";
 import "./FrequentlyAskedQuestions.scss";
-import ContactMethodService, { ContactMethod } from "../models/ContactMethodService.ts";
+import ContactMethodService, { ContactMethod } from "../services/ContactMethodService.ts";
 
 interface FaqEntry {
   question: string;

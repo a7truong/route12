@@ -60,31 +60,37 @@ export default function VendingShowGrid({ shows }: VendingShowGridProps) {
 
         return (
           <Card radius="md" key={showStartDate} className="vending-schedule-card">
-            <Group justify={isCurrentOrFutureShow ? "space-between" : "center"}>
-              <Badge className="badge">{showDateText}</Badge>
-              {isCurrentOrFutureShow && <Badge className="badge">{dayDiffLabel}</Badge>}
+            <Group justify="center" display="flex" align="center">
+              <Badge className="badge" fz={{ base: "0.5rem", md: "0.6rem" }}>
+                {showDateText}
+              </Badge>
+              {isCurrentOrFutureShow && (
+                <Badge className="badge" fz={{ base: "0.5rem", md: "0.6rem" }}>
+                  {dayDiffLabel}
+                </Badge>
+              )}
             </Group>
             <Card.Section className="body">
-              <Text fz="xl" fw={600} mt="md">
+              <Text fz={{ base: "md", md: "xl" }} fw={600} mt="md">
                 {v.name}
               </Text>
-              <Text fz="md" mt={5} className="text-with-icon">
+              <Text fz={{ base: "xs", md: "md" }} mt={5} className="text-with-icon">
                 <ClockIcon className="icon" />
                 {showTimeDisplay}
               </Text>
-              <Text fz="md" mt={20}>
+              <Text fz={{ base: "xs", md: "md" }} mt={20}>
                 <Button variant="subtle" onClick={() => window.open(getGoogleMapLink(v), "_blank")}>
                   {v.venueName}
                 </Button>
               </Text>
-              <Text fz="sm" c="dimmed" mt={10}>
+              <Text fz={{ base: "xs", md: "sm" }} c="dimmed" mt={10}>
                 {v.addressLine1}
               </Text>
-              <Text fz="sm" c="dimmed">
+              <Text fz={{ base: "xs", md: "sm" }} c="dimmed">
                 {v.addressLine2}
               </Text>
               {v.additionalDetail && (
-                <Text fz="sm" c="dimmed" mt={10}>
+                <Text fz={{ base: "xs", md: "sm" }} c="dimmed" mt={10}>
                   {v.additionalDetail}
                 </Text>
               )}

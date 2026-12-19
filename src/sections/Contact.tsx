@@ -4,7 +4,7 @@ import { useState } from "react";
 import dayjs from "dayjs";
 import { Alert, Box, Button, Container, Grid, Title, Textarea, TextInput } from "@mantine/core";
 import "./Contact.scss";
-import ContactMethodService from "../models/ContactMethodService";
+import ContactMethodService from "../services/ContactMethodService";
 
 const FormSubmitStatus = {
   None: "NONE",

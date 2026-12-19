@@ -138,7 +138,7 @@ export default function AdminPage() {
       isMatch: (c: InventoryItemGrouppedDto, selectedValues: string[]) => selectedValues.includes(c.language),
     } as QuickFilter,
     {
-      filterName: "Graded",
+      filterName: "Grader",
       getPossibleValues: () => [...new Set(results?.filter((r) => isSlab(r)).map((r) => r.slabGrader))],
       isMatch: (c: InventoryItemGrouppedDto, selectedValues: string[]) =>
         isSlab(c) && selectedValues.includes(c.slabGrader!),
@@ -363,10 +363,11 @@ export default function AdminPage() {
                     <Group gap="xs">
                       {allQuickFilters.map((f) => {
                         return (
-                          <Group gap="xs">
+                          <Group gap="xs" key={f.filterName}>
                             {f.getPossibleValues().map((v) => {
                               return (
                                 <Badge
+                                  key={v}
                                   variant={
                                     activateQuickFilter
                                       .filter((af) => af.filterName === f.filterName)

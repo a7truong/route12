@@ -5,7 +5,9 @@
     "showTime": ["9:30am - 9pm", "11am - 7pm"],
     "venueName": "Erin Mills Town Centre",
     "addressLine1": "5100 Erin Mills Pkwy",
-    "addressLine2": "Mississauga, ON L5M 4Z5"
+    "addressLine2": "Mississauga, ON L5M 4Z5",
+    "additionalDetail": "Upper Level, Table 208",
+    "link": "https://www.ontreasure.com/events/card-yard-erin-mills-mall-02272027"
   },
   {
     "name": "Nostalgia Fest",

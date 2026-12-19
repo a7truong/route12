@@ -4,7 +4,7 @@ import bulbasaur from "../assets/bulbasaur.gif";
 import squirtle from "../assets/squirtle.gif";
 import pikachu from "../assets/pikachu.gif";
 import { useDisclosure } from "@mantine/hooks";
-import { Box, Burger, Container, Group, Flex, Menu, Text } from "@mantine/core";
+import { Box, Burger, Container, Group, Flex, Menu, Text, Image } from "@mantine/core";
 import VendingSchedule from "../sections/VendingSchedule";
 import AboutUs from "../sections/AboutUs";
 import Contact from "../sections/Contact";
@@ -78,14 +78,14 @@ function LandingPage() {
       }
       <section className="section full-view-minus-header" id="top">
         <div>
-          <img src={logo} width="400" alt="route-12-logo" />
+          <Image src={logo} w={{ base: 250, md: 400 }} alt="route-12-logo" />
         </div>
-        <div>
-          <img src={bulbasaur} width="50" alt="bulbasaur" className="pokemon-image" />
-          <img src={charmander} width="50" alt="charmander" className="pokemon-image" />
-          <img src={squirtle} width="50" alt="squirtle" className="pokemon-image" />
-          <img src={pikachu} width="50" alt="pikachu" className="pokemon-image" />
-        </div>
+        <Group display="flex" justify="center" align="center">
+          <Image src={bulbasaur} w={{ base: 27, md: 50 }} alt="bulbasaur" className="pokemon-image" />
+          <Image src={charmander} w={{ base: 27, md: 50 }} alt="charmander" className="pokemon-image" />
+          <Image src={squirtle} w={{ base: 27, md: 50 }} alt="squirtle" className="pokemon-image" />
+          <Image src={pikachu} w={{ base: 27, md: 50 }} alt="pikachu" className="pokemon-image" />
+        </Group>
       </section>
       {links.map((l) => (
         <section className="section standard-view" id={l.id} key={l.id}>

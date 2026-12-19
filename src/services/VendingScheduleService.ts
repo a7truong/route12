@@ -1,7 +1,7 @@
 import vendingSchedule from "../assets/vendingSchedule.json";
 import dayjs from "dayjs";
 import isSameOrAfter from "dayjs/plugin/isSameOrAfter";
-import type { VendingScheduleEntry } from "./VendingScheduleEntry";
+import type { VendingScheduleEntry } from "../models/VendingScheduleEntry";
 
 dayjs.extend(isSameOrAfter);
 
