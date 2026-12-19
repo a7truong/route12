@@ -1,0 +1,29 @@
+.cart-modal-paper {
+  background: #f8fafc !important;
+}
+
+.card-inventory-item-cart {
+  display: flex !important;
+  align-items: center !important;
+  background-color: white !important;
+
+  .image {
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .details {
+    flex: 1;
+    margin-left: 1rem;
+
+    .title {
+      text-align: center;
+    }
+
+    .sub-detail-group {
+      flex: 1;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}

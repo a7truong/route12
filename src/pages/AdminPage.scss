@@ -1,0 +1,54 @@
+.card-search-inventory-container {
+  padding-inline: 0 !important;
+
+  .last-update {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .error {
+    color: red;
+    margin-top: 1rem;
+  }
+
+  .no-result {
+    margin-top: 1rem;
+  }
+
+  .card-inventory-item {
+    display: flex;
+    align-items: center;
+    background-color: white;
+
+    .image {
+      flex-shrink: 0;
+      position: relative;
+
+      .lang-badge {
+        position: absolute;
+        top: -0.9rem;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+
+    .details {
+      flex: 1;
+      margin-left: 1rem;
+
+      .title {
+        text-align: center;
+      }
+
+      .sub-detail-group {
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+  }
+
+  .load-more {
+    margin-top: 1rem;
+  }
+}

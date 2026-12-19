@@ -5,9 +5,10 @@
   "homepage": "https://www.route12.ca",
   "type": "module",
   "scripts": {
-    "predeploy": "npm run build",
+    "predeploy": "npm run build && node -e \"require('fs').copyFileSync('dist/index.html', 'dist/404.html')\"",
     "deploy": "gh-pages -d dist",
     "dev": "vite",
+    "dev0": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -17,9 +18,12 @@
     "@mantine/dates": "^9.4.1",
     "@mantine/hooks": "^9.4.1",
     "@phosphor-icons/react": "^2.1.10",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.21",
+    "jwt-decode": "^4.0.0",
     "react": "^19.2.7",
-    "react-dom": "^19.2.7"
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

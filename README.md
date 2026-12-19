@@ -78,3 +78,15 @@ export default defineConfig([
 
 Builds the app and publishes the app (distributable code) to the gh-pages branch in GitHub. Source code will still be needed to commit to the main branch.
 More info, see [react-gh-pages](https://github.com/gitname/react-gh-pages).
+
+### React Router / 404 Workaround
+
+GitHub Pages is a static hosting service and does not natively support client-side routing with React Router's `BrowserRouter`.
+
+When a user directly navigates to a route such as `/login` or `/admin`, or refreshes the browser on one of these routes, GitHub Pages attempts to locate a corresponding physical file or directory. Since these routes are handled by React Router and do not physically exist, GitHub Pages returns its default 404 error.
+
+To work around this limitation, the deployment process copies `dist/index.html` to `dist/404.html` before publishing.
+
+GitHub Pages serves `404.html` when a requested path cannot be found. This allows the React application to load, after which React Router interprets the URL and renders the appropriate page.
+
+**Note:** This is a GitHub Pages workaround. The original URL is preserved, but the HTTP response may still have a 404 status code.
